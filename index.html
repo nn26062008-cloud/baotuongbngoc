@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo tường điện tử 12A1 | Nguyễn Bảo Ngọc</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-paper: #f9f7f1;
+            --accent: #b33939;
+            --secondary: #218c74;
+            --text-dark: #2c3e50;
+            --shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        * { box-sizing: border-box; transition: all 0.3s ease; }
+
+        body {
+            background-color: #e0d9d1;
+            background-image: url('https://www.transparenttextures.com/patterns/p6.png');
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 20px;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .newspaper-board {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--bg-paper);
+            padding: 50px;
+            border: 2px solid #333;
+            outline: 15px solid var(--bg-paper);
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 4px double var(--text-dark);
+            padding-bottom: 30px;
+            margin-bottom: 60px;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin: 0;
+            text-transform: uppercase;
+            color: #1a1a1a;
+        }
+
+        /* PHẦN CĂN CHỮ QUAN TRỌNG */
+        p {
+            text-align: justify;
+            text-justify: inter-word;
+            margin-bottom: 15px;
+        }
+
+        .content-container { display: grid; gap: 60px; }
+
+        .section {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .section.reverse { grid-template-columns: 1.2fr 1fr; }
+
+        .image-box {
+            background: white;
+            padding: 10px 10px 30px 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: rotate(-2deg);
+            text-align: center;
+        }
+
+        .image-box img {
+            width: 100%;
+            height: auto;
+            max-height: 300px;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .article-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            border-left: 5px solid var(--accent);
+            padding-left: 15px;
+        }
+
+        .btn-detail, .btn-nav {
+            background: #fff;
+            border: 2px solid var(--text-dark);
+            padding: 10px 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-detail:hover, .btn-nav:hover {
+            background: var(--text-dark);
+            color: #fff;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none; /* Mặc định ẩn */
+            position: fixed;
+            z-index: 9999;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: var(--bg-paper);
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            border: 3px solid #333;
+        }
+
+        .close-btn {
+            position: absolute;
+            right: 15px;
+            top: 10px;
+            font-size: 30px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* TABLE */
+        .task-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: #fff;
+        }
+
+        .task-table th, .task-table td {
+            border: 1px solid #333;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .task-table th { background: #eee; }
+
+        @media (max-width: 768px) {
+            .section, .section.reverse { grid-template-columns: 1fr; }
+            header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="newspaper-board">
+    <header>
+        <h1>BÁO TƯỜNG ONLINE</h1>
+        <p style="text-align: center; font-family: 'Dancing Script'; font-size: 1.5rem; color: var(--accent);">Chủ đề: Tác động của Mạng Xã Hội</p>
+    </header>
+
+    <div id="main-view">
+        <div class="content-container">
+            <div class="section">
+                <div class="image-box">
+                    <img src="https://cdn2.fptshop.com.vn/unsafe/2022_4_14_637855277699664384_mang-xa-hoi-la-gi.jpg" onclick="showModal('m1')">
+                    <p style="font-size: 10px; font-style: italic; margin-top: 5px; text-align: center;">Nguồn: FPT Shop</p>
+                </div>
+                <div class="article-card">
+                    <h2>01. Dẫn nhập</h2>
+                    <p>Mạng xã hội không chỉ là công cụ giải trí mà là nền tảng kết nối nhân loại toàn cầu. Từ những nút 'Like' ảo cho đến những giá trị thực, mạng xã hội đã và đang thay đổi hoàn toàn cách chúng ta tư duy, giao tiếp và định vị bản thân trong xã hội hiện đại.</p>
+                    <button class="btn-detail" onclick="showModal('m1')">Xem chi tiết</button>
+                </div>
+            </div>
+
+            <div class="section reverse">
+                <div class="article-card">
+                    <h2 style="border-color: var(--secondary);">02. Tích cực</h2>
+                    <p>Nơi tri thức không còn biên giới. Mạng xã hội giúp chúng ta cập nhật kiến thức từ các nguồn uy tín toàn cầu, giữ liên lạc với bạn bè và là nơi để giới trẻ tự do thể hiện cá tính sáng tạo của mình trước cộng đồng.</p>
+                    <button class="btn-detail" onclick="showModal('m2')">Xem chi tiết</button>
+                </div>
+                <div class="image-box" style="transform: rotate(2deg);">
+                    <img src="https://didongviet.vn/dchannel/wp-content/uploads/2022/11/loi-ich-cua-mang-xa-hoi-didongviet-19.jpg" onclick="showModal('m2')">
+                    <p style="font-size: 10px; font-style: italic; margin-top: 5px; text-align: center;">Nguồn: Di Động Việt</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="image-box">
+                    <img src="https://congnghevadoisong.vn/files/12-7c8827433455226cb0f8ea38dccbe306-16623866079551574056735.jpg" onclick="showModal('m3')">
+                </div>
+                <div class="article-card">
+                    <h2 style="border-color: #e67e22;">03. Tiêu cực</h2>
+                    <p>Mặt trái đầy rẫy rủi ro khi chúng ta quá đắm chìm vào thế giới ảo. Các vấn đề về sức khỏe tinh thần, tin giả (fake news) và việc lãng phí thời gian là những cảnh báo đỏ mà bất kỳ người dùng nào cũng cần lưu tâm.</p>
+                    <button class="btn-detail" onclick="showModal('m3')">Xem chi tiết</button>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 50px; background: #fff; padding: 30px; border: 1px dashed #333;">
+            <h3 style="font-family: 'Playfair Display'; border-bottom: 2px solid #333;">GÓC BÌNH LUẬN</h3>
+            <div id="comment-display"></div>
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <input type="text" id="nameInp" placeholder="Tên..." style="width: 25%; padding: 10px;">
+                <input type="text" id="textInp" placeholder="Ý kiến của bạn..." style="flex: 1; padding: 10px;">
+                <button onclick="postComment()" style="padding: 10px 20px; background: #333; color: #fff; border: none; cursor: pointer;">GỬI</button>
+            </div>
+        </div>
+
+        <center><button class="btn-nav" style="margin-top: 40px;" onclick="goToTasks()">📋 XEM PHÂN CÔNG NHIỆM VỤ</button></center>
+    </div>
+
+    <div id="task-view" style="display: none;">
+        <h2 style="text-align: center; font-family: 'Playfair Display';">KẾ HOẠCH THỰC HIỆN</h2>
+        <p>Thành viên: <b>Nguyễn Bảo Ngọc (12A1)</b></p>
+        <table class="task-table">
+            <tr><th>Giai đoạn</th><th>Công việc</th><th>Thời gian</th></tr>
+            <tr><td>Nội dung</td><td>Biên tập lời dẫn, căn chỉnh chữ đều 2 bên.</td><td>30 phút</td></tr>
+            <tr><td>Kỹ thuật</td><td>Lập trình JS tương tác & Modal Popup.</td><td>60 phút</td></tr>
+        </table>
+        <center><button class="btn-nav" onclick="goToMain()">⬅ QUAY LẠI TỜ BÁO</button></center>
+    </div>
+
+    <footer style="margin-top: 50px; text-align: center; border-top: 1px solid #ccc; padding-top: 20px; font-size: 0.8rem;">
+        Học sinh: Nguyễn Bảo Ngọc 12.1 | Gửi tặng cô Ngọc Hân | 2026
+    </footer>
+</div>
+
+<div id="m1" class="modal"><div class="modal-content"><span class="close-btn" onclick="hideModal('m1')">&times;</span><h2>DẪN NHẬP</h2><p>Mạng xã hội không chỉ đơn thuần là các ứng dụng, nó đã trở thành một hệ sinh thái văn hóa mới. Việc trình bày nội dung chỉn chu cũng chính là cách chúng ta thể hiện sự tôn trọng với độc giả trong kỷ nguyên số.</p></div></div>
+<div id="m2" class="modal"><div class="modal-content"><span class="close-btn" onclick="hideModal('m2')">&times;</span><h2>TÍCH CỰC</h2><p>1. Kết nối không giới hạn.<br>2. Cập nhật tin tức 24/7.<br>3. Môi trường học tập và sáng tạo phong phú.</p></div></div>
+<div id="m3" class="modal"><div class="modal-content"><span class="close-btn" onclick="hideModal('m3')">&times;</span><h2>TIÊU CỰC</h2><p>Hãy quản lý thời gian sử dụng mạng xã hội hợp lý để bảo vệ sức khỏe và luôn kiểm chứng thông tin trước khi chia sẻ.</p></div></div>
+
+<script>
+    // Hàm hiện Modal
+    function showModal(id) {
+        document.getElementById(id).style.display = "flex";
+    }
+
+    // Hàm ẩn Modal
+    function hideModal(id) {
+        document.getElementById(id).style.display = "none";
+    }
+
+    // Hàm chuyển sang trang nhiệm vụ
+    function goToTasks() {
+        document.getElementById('main-view').style.display = "none";
+        document.getElementById('task-view').style.display = "block";
+        window.scrollTo(0,0);
+    }
+
+    // Hàm quay lại trang chính
+    function goToMain() {
+        document.getElementById('task-view').style.display = "none";
+        document.getElementById('main-view').style.display = "block";
+        window.scrollTo(0,0);
+    }
+
+    // Hàm đăng bình luận
+    function postComment() {
+        var n = document.getElementById('nameInp').value;
+        var t = document.getElementById('textInp').value;
+        if(!n || !t) { alert("Vui lòng nhập tên và ý kiến!"); return; }
+        
+        var box = document.createElement('div');
+        box.style.cssText = "border-bottom: 1px solid #eee; padding: 10px 0;";
+        box.innerHTML = "<b>" + n + ":</b> <p style='margin:5px 0; text-align:left;'>" + t + "</p>";
+        
+        document.getElementById('comment-display').prepend(box);
+        document.getElementById('nameInp').value = "";
+        document.getElementById('textInp').value = "";
+    }
+
+    // Đóng modal khi nhấn ra ngoài vùng trắng
+    window.onclick = function(event) {
+        if (event.target.className === 'modal') {
+            event.target.style.display = "none";
+        }
+    }
+</script>
+
+</body>
+</html>
